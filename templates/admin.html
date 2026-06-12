@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<h1>⚙️ Admin Dashboard</h1>
+
+<div class="container">
+
+    <div class="box">
+        <h2>📦</h2>
+        <h3>Manage Orders</h3>
+        <p>View and update customer orders.</p>
+
+        <a href="/admin_orders">
+            <button>Open</button>
+        </a>
+    </div>
+
+    <div class="box">
+        <h2>🍔</h2>
+        <h3>Manage Menu</h3>
+        <p>Add, edit and delete food items.</p>
+
+        <a href="/admin_menu">
+            <button>Open</button>
+        </a>
+    </div>
+
+    <div class="box">
+        <h2>📊</h2>
+        <h3>Sales Report</h3>
+        <p>Track revenue and orders.</p>
+
+        <a href="/sales_report">
+            <button>Open</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

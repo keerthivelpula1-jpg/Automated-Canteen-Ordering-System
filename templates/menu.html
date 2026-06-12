@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/menu">🍔 Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/my_orders">📦 Orders</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<div style="text-align:center; padding:20px;">
+    <h1>🍔 Food Menu</h1>
+    <p>Select your favorite food and add it to your cart.</p>
+</div>
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="🔍 Search food..."
+        value="{{ search }}"
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<div class="container">
+
+{% for food in foods %}
+
+<div class="box">
+
+    <h2>🍽️</h2>
+
+    <h3>{{ food.name }}</h3>
+
+    <p><b>Price:</b> ₹{{ food.price }}</p>
+
+    <a href="/add_to_cart/{{ food.id }}">
+        <button>🛒 Add To Cart</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Food</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Edit Food</h2>
+
+<form method="POST" style="text-align:center;">
+
+    <input
+        type="text"
+        name="name"
+        value="{{ food.name }}"
+        required
+    >
+
+    <br><br>
+
+    <input
+        type="number"
+        name="price"
+        value="{{ food.price }}"
+        required
+    >
+
+    <br><br>
+
+    <button type="submit">
+        Update Food
+    </button>
+
+</form>
+
+</body>
+</html>

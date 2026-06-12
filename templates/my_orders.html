@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/menu">🍔 Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/my_orders">📦 Orders</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<div style="text-align:center; padding:20px;">
+    <h1>📦 My Orders</h1>
+    <p>Track all your food orders here.</p>
+</div>
+
+<div class="container">
+
+{% for order in orders %}
+
+<div class="box">
+
+    <h2>📋</h2>
+
+    <h3>Order #{{ order.id }}</h3>
+
+    <p><b>Total Amount:</b> ₹{{ order.total_price }}</p>
+    <p><b>Total Amount:</b> ₹{{ order.total_price }}</p>
+    <p><b>Payment:</b> {{ order.payment_method }}</p>
+
+    <p>
+        <b>Status:</b>
+        {{ order.status }}
+    </p>
+
+    {% if order.status == "Pending" %}
+    <a href="/cancel_order/{{ order.id }}">
+        <button class="danger">
+            ❌ Cancel Order
+        </button>
+    </a>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

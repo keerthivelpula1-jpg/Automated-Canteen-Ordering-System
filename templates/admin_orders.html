@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/admin">⚙️ Admin</a>
+    <a href="/sales_report">📊 Sales</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<h1>📦 Order Management</h1>
+
+<div class="container">
+
+{% for order in orders %}
+
+<div class="box">
+
+    <h3>Order #{{ order.id }}</h3>
+
+    <p><b>User:</b> {{ order.username }}</p>
+
+    <p><b>Total:</b> ₹{{ order.total_price }}</p>
+
+    <p><b>Payment:</b> {{ order.payment_method }}</p>
+
+    <p><b>Status:</b> {{ order.status }}</p>
+
+    <a href="/update_status/{{ order.id }}/Pending">
+        <button>Pending</button>
+    </a>
+
+    <a href="/update_status/{{ order.id }}/Preparing">
+        <button class="warning">Preparing</button>
+    </a>
+
+    <a href="/update_status/{{ order.id }}/Delivered">
+        <button class="success">Delivered</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

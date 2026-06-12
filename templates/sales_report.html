@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Report</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/admin">Admin</a>
+    <a href="/admin_orders">Orders</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<h2>📊 Sales Report</h2>
+
+<div class="container">
+
+    <div class="box">
+        <h3>Total Orders</h3>
+        <h1>{{ total_orders }}</h1>
+    </div>
+
+    <div class="box">
+        <h3>Total Revenue</h3>
+        <h1>₹{{ revenue }}</h1>
+    </div>
+
+    <div class="box">
+        <h3>Pending Orders</h3>
+        <h1>{{ pending }}</h1>
+    </div>
+
+    <div class="box">
+        <h3>Delivered Orders</h3>
+        <h1>{{ delivered }}</h1>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/menu">🍔 Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/my_orders">📦 Orders</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<div style="text-align:center; padding:20px;">
+    <h1>🛒 Shopping Cart</h1>
+    <p>Review your selected items before placing the order.</p>
+</div>
+
+<div class="container">
+
+{% for item in items %}
+
+<div class="box">
+
+    <h2>🍽️</h2>
+
+    <h3>{{ item.name }}</h3>
+
+    <p><b>Price:</b> ₹{{ item.price }}</p>
+
+    <p><b>Quantity:</b> {{ item.qty }}</p>
+
+    <p><b>Subtotal:</b> ₹{{ item.subtotal }}</p>
+
+    <a href="/remove_from_cart/{{ item.id }}">
+        <button class="danger">
+            Remove Item
+        </button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div style="text-align:center; margin-bottom:30px;">
+
+    <h2>Total Amount: ₹{{ total }}</h2>
+
+    <form action="/place_order" method="POST">
+
+    <h3>Select Payment Method</h3>
+
+    <select name="payment_method" required>
+
+        <option value="">Choose Payment</option>
+
+        <option value="Cash on Delivery">
+            Cash on Delivery
+        </option>
+
+        <option value="UPI">
+            UPI
+        </option>
+
+        <option value="Card">
+            Card
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button class="success" type="submit">
+        ✅ Place Order
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>

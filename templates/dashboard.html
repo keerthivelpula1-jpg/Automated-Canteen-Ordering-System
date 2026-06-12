@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/menu">🍔 Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/my_orders">📦 Orders</a>
+    <a href="/logout">🚪 Logout</a>
+</div>
+
+<div style="text-align:center; padding:40px 20px;">
+
+    <h1>🍔 Automated Canteen Ordering System</h1>
+
+    <p>
+        Welcome <b>{{ session.username }}</b> 👋
+    </p>
+
+    <p>
+        Order food quickly and track your orders easily.
+    </p>
+
+</div>
+
+<div class="container">
+
+    <div class="box">
+        <h2>🍔</h2>
+        <h3>Food Menu</h3>
+        <p>Browse available food items.</p>
+        <a href="/menu">
+            <button>Open Menu</button>
+        </a>
+    </div>
+
+    <div class="box">
+        <h2>🛒</h2>
+        <h3>My Cart</h3>
+        <p>View selected food items.</p>
+        <a href="/cart">
+            <button>Open Cart</button>
+        </a>
+    </div>
+
+    <div class="box">
+        <h2>📦</h2>
+        <h3>My Orders</h3>
+        <p>Track your placed orders.</p>
+        <a href="/my_orders">
+            <button>View Orders</button>
+        </a>
+    </div>
+
+    {% if session.role == "admin" %}
+    <div class="box">
+        <h2>⚙️</h2>
+        <h3>Admin Panel</h3>
+        <p>Manage orders and reports.</p>
+        <a href="/admin">
+            <button>Open Admin</button>
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
